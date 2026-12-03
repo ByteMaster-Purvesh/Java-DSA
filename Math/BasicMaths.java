@@ -1,7 +1,15 @@
 public class BasicMaths {
 
 
-    
+    public static boolean isPallendrom( int n) {
+        int rnum = reversNumber(n);
+        boolean result = false;
+        if ( n == rnum) {
+            result = true;
+        }
+        return result;
+    }
+
 
     public static int reversNumber( int n ) {
         int amount = 0;
@@ -68,7 +76,7 @@ public class BasicMaths {
 
     // getAllDigits(12345);
     
-   
+    //    System.out.println(isPallendrom(31233213));
     //    System.out.println(getSumOfDigits(45286));
     //    System.out.println(getCountOfNumber(12345678));
     //    System.out.println(add(6, 5)); 
