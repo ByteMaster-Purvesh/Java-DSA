@@ -1,11 +1,18 @@
 public class BasicMaths {
 
 
+    
+
     public static int reversNumber( int n ) {
-        int reversNumber = 0;
-           
+        int amount = 0;
         
-        return n;
+        while (n != 0) {
+            int digit = n % 10;
+            amount = amount * 10 + digit;
+            n /= 10;
+        }
+        
+        return amount;
     }
 
 
@@ -61,7 +68,8 @@ public class BasicMaths {
 
     // getAllDigits(12345);
     
-    System.out.println(getSumOfDigits(45286));
+   
+    //    System.out.println(getSumOfDigits(45286));
     //    System.out.println(getCountOfNumber(12345678));
     //    System.out.println(add(6, 5)); 
     //    System.out.println(subtract(6, 5));
