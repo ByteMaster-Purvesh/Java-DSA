@@ -1,7 +1,37 @@
 public class BasicMaths {
 
+    public static void getAllPrimeNumbers( int n ) {
+        for(int i = 2; i < n; i ++) {
+            if(isPrimeNumber(i)){
+                System.out.println("Prime Number "+ i);
+            }
+        }
+    }
 
-    public static boolean isPallendrom( int n) {
+    public static boolean isPrimeNumber ( int n ) {
+        // String result = "";
+        
+        for (int i = 2; i*i < n; i++) {
+            if( n % i == 0 ) {
+                // System.out.println(i + " - Not a Prime Number " + n);
+                return false;
+            }
+        }
+        // System.out.println(n +" - A Prime Number ");
+        return true;
+    }
+
+    public static String isEventOrOdd ( int n ) {
+        String result = "";
+        if (n % 2 == 0 ) {
+            result = "Even";
+        } else {
+            result = "Odd";
+        }
+        return result;
+    }
+
+    public static boolean isPallendrom ( int n ) {
         int rnum = reversNumber(n);
         boolean result = false;
         if ( n == rnum) {
@@ -60,9 +90,6 @@ public class BasicMaths {
     }
 
 
-
-
-
     public static int add(int a, int b) {
         return a + b;
     }
@@ -75,7 +102,10 @@ public class BasicMaths {
     public static void main(String[] args) {
 
     // getAllDigits(12345);
+    getAllPrimeNumbers(100);
     
+    // System.out.println(isPrimeNumber(16));
+    //    System.out.println(isEventOrOdd(42));
     //    System.out.println(isPallendrom(31233213));
     //    System.out.println(getSumOfDigits(45286));
     //    System.out.println(getCountOfNumber(12345678));
