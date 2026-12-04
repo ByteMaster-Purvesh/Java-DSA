@@ -1,31 +1,23 @@
 public class BasicMaths {
-    public static boolean isPerfectNumber( int n ) {
-        boolean perfectNum = false;
-        int sum = 0;
-        int oldNum = n;
+    public static boolean isPerfectNumber( long n ) {
+        long sum = 1;
 
-        for (int i = 1; i < n; i++) {
-            // System.out.println(" Count - " + i);
-
+        for (long i = 2; i*i < n; i++) {
+            
             if( n % i == 0 ) {
-                // int digit = n/i;
-                sum += i;     
-                System.out.println(" Factor - " +i);
+                // System.out.println(" Factor - " + i);
+                long firstNum = i;
+                long secondNum = n/firstNum;
+                sum += secondNum + i;
+                // System.out.println(" LastNum - " +secondNum);
             }
         }
-
-        if( sum == oldNum ) {
-            perfectNum = true;
-        }
-
-        System.out.println();
-        System.out.println(" \n"+sum);
-        System.out.println(oldNum);
-        return perfectNum;
+       
+        return sum == n;
     }
 
-    public static void getAllPerfectNum ( int n ) {
-        for (int i = 0; i < n; i++) {
+    public static void getAllPerfectNum ( long n ) {
+        for (long i = 0; i < n; i++) {
             if(isPerfectNumber(i)) {
                 System.out.println(i);
             }
@@ -57,7 +49,6 @@ public class BasicMaths {
         }
         return factorial;
     }
-
 
     public static int getLCMNumber ( int a, int b ) {
         int GCD = findGCDNumber(a, b);
@@ -178,14 +169,13 @@ public class BasicMaths {
 
     public static void main(String[] args) {
 
-    // getAllDigits(12345);
-    // getAllPrimeNumbers(100);
+    //    getAllDigits(12345);
+    //    getAllPrimeNumbers(100);
+    //    getAllPerfectNum(90);
     
 
-    // System.out.println(isAmstrongNum(153));
-    System.out.println(isPerfectNumber(496));
-
-    // getAllPerfectNum(500);
+    //    System.out.println(isAmstrongNum(153));
+    //    System.out.println(isPerfectNumber(33550336));
     //    System.out.println(getFactiorialOfNumber(5));
     //    System.out.println(getLCMNumber(12, 18));
     //    System.out.println(findGCDNumber(78, 88));
