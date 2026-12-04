@@ -1,4 +1,36 @@
 public class BasicMaths {
+    public static boolean isPerfectNumber( int n ) {
+        boolean perfectNum = false;
+        int sum = 0;
+        int oldNum = n;
+
+        for (int i = 1; i < n; i++) {
+            // System.out.println(" Count - " + i);
+
+            if( n % i == 0 ) {
+                // int digit = n/i;
+                sum += i;     
+                System.out.println(" Factor - " +i);
+            }
+        }
+
+        if( sum == oldNum ) {
+            perfectNum = true;
+        }
+
+        System.out.println();
+        System.out.println(" \n"+sum);
+        System.out.println(oldNum);
+        return perfectNum;
+    }
+
+    public static void getAllPerfectNum ( int n ) {
+        for (int i = 0; i < n; i++) {
+            if(isPerfectNumber(i)) {
+                System.out.println(i);
+            }
+        }
+    }
 
     public static boolean isAmstrongNum (int n ) {
         boolean amstrong = false;
@@ -150,8 +182,10 @@ public class BasicMaths {
     // getAllPrimeNumbers(100);
     
 
-    System.out.println(isAmstrongNum(153));
+    // System.out.println(isAmstrongNum(153));
+    System.out.println(isPerfectNumber(496));
 
+    // getAllPerfectNum(500);
     //    System.out.println(getFactiorialOfNumber(5));
     //    System.out.println(getLCMNumber(12, 18));
     //    System.out.println(findGCDNumber(78, 88));
