@@ -1,5 +1,18 @@
 public class BasicMaths {
 
+
+
+    public static int findGCDNumber ( int a, int b ) {
+        while ( b != 0 ) {
+            int temp = b;
+            b = a % b ;
+            a = temp;
+        }
+
+        int ans = a;
+        return ans;
+    }
+
     public static void getAllPrimeNumbers( int n ) {
         for(int i = 2; i < n; i ++) {
             if(isPrimeNumber(i)){
@@ -102,8 +115,9 @@ public class BasicMaths {
     public static void main(String[] args) {
 
     // getAllDigits(12345);
-    getAllPrimeNumbers(100);
+    // getAllPrimeNumbers(100);
     
+    // System.out.println(findGCDNumber(78, 88));
     // System.out.println(isPrimeNumber(16));
     //    System.out.println(isEventOrOdd(42));
     //    System.out.println(isPallendrom(31233213));
