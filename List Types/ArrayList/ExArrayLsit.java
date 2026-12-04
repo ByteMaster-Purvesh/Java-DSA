@@ -1,6 +1,7 @@
 package ArrayList;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
@@ -12,7 +13,7 @@ public class ExArrayLsit {
 
         /* 
 
-        Java Collections Framework (JCF) is a unified architecture in the java.util package that provides ready-made interfaces, classes, and algorithms for storing and manipulating groups of objects efficiently. Unlike standard Java arrays, collections grow and shrink dynamically and come with built-in methods for searching, sorting, and data manipulation.
+         Java Collections Framework (JCF) is a unified architecture in the java.util package that provides ready-made interfaces, classes, and algorithms for storing and manipulating groups of objects efficiently. Unlike standard Java arrays, collections grow and shrink dynamically and come with built-in methods for searching, sorting, and data manipulation.
 
 
             Interface		
@@ -71,44 +72,79 @@ public class ExArrayLsit {
         */
 
 
+        //  Ways of Initiation & Declaration of List
         ArrayList<Integer> arr = new ArrayList<>();
+        List<Integer> list = new ArrayList<>();
+        Collection<Integer> coltn = new ArrayList<>();
 
-        //        Inserting an elements by loops
-         for (int i = 0; i < 6; i++) {
-             arr.add(i);
-         }
 
-        // System.out.println(arr);
+        //  Method of manipulation of List
 
-        // Method of manipulation of Lsit 
 
-        //       1. add( element ) - Method is used to insert element at the top index into the List
+        //  1. add( element ) :
+        //  - Method is used to insert element at the top index into the List
+        //  - Inserting some element by add( element) method one by one.
+
         arr.add(12);
         arr.add(45);
         arr.add(5);
         arr.add(89);
         arr.add(27);
 
-        //        System.out.print(arr);
+        System.out.print("\n\n Inserting some element by add( element) method one by one. - "+ arr);
+
+        //  - Inserting some element by add( element ) method using loop
+
+        for (int i = 0; i < 6; i++) {
+            arr.add(i);
+        }
+
+        System.out.print("\n\n Inserting some element by add( element) method using loop - "+ arr);
 
 
-        //        2. remove( element ) - Method is used to remove the element at the perticuler index from the List.
-        System.out.print("\n\n Elements before deleting : ");
-
-        System.out.print(arr);
-
-        //        Remove one element by index
-        System.out.print("\n\n Remove one element by index[0] : ");
+        //  2. remove( element ) :
+        //  - Method is used to remove the element from the particular index in the List.
+        //  - Remove one element by index
 
         arr.remove(0);
-        System.out.print(arr);
 
+        System.out.print("\n\n Remove one element by first index[0] position : "+ arr);
 
-        //        Remove one element by Loop
-        System.out.print("\n\n Remove one element by Loop (j < 2) : ");
-        for(int j = 0 ; j < 2; j++){
-            arr.remove(j);
+        //  Remove one element by remove( element ) method using Loop
+
+        for (int j = 0 ; j < 2; j++){
+            arr.remove(0);
         }
-        System.out.print(arr);
+        System.out.print("\n\n Removed one element upto first index[j < 2] by Loop  : "+ arr);
+
+        //  3. addAll( element ) :
+        //  - Method is used to add all element into list at once.
+        //  - Adding all element.
+
+        list.addAll(arr);
+        coltn.addAll(list);
+        System.out.print("\n \n Adding all element of array_1 into list_1 : "+ list);
+        System.out.print("\n \n Adding all element of array_1 into collection_1 : "+ coltn);
+
+
+        //  4. removeall() -
+        //  - Method is used to remove all element of the list at once.
+        //  - Let's remove all of the elements from the Collection class
+
+        coltn.removeAll(list);
+
+        System.out.print("\n\n Removed all of the elements from the Collection list : "+ coltn);
+
+        //  5.isEmpty( element ) :
+        //  - Method is used to check weather the list is empty or not.
+        //  - Let's use it to check the collection, array list is empty or contain any element.
+
+        System.out.print("\n\n Finding, Is that Collection list is empty. : "+ coltn.isEmpty());
+        System.out.print("\n\n Finding, Is that Array list is empty. : "+ arr.isEmpty());
+
+        //  6. sort() -
+        //  - Method is used to sort the elements of list by assenting order.
+
+        //  System.out.print("/n/n Method is used to sort the elements of list by assenting order."+ arr.sort());
     }
 }
